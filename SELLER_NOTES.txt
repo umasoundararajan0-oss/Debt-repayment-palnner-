@@ -1,0 +1,26 @@
+DEBT-FREE BLUEPRINT - SELLER NOTES (keep private)
+
+WHAT YOU HAVE
+1. index.html  = interactive ebook + repayment planner (works offline, data stays on buyer's device)
+2. Debt_Free_Blueprint.pdf = printable version (18 pages)
+
+HOW TO SELL
+- Easiest: sell the PDF + a private link to the web edition (host index.html on Netlify, share the link after payment).
+- Take payment with Razorpay/Instamojo payment page, or UPI + WhatsApp, then send the files/link manually.
+- Anyone with the link can use/share it. For stronger protection reuse the unlock-code method from your other apps.
+
+SUGGESTED PRICE (test it): Rs 99-199 launch offer, Rs 299-399 later. Bundle with your Job Starter Kit.
+
+SALES DESCRIPTION (copy/paste)
+Feeling stressed about EMIs, credit cards and loans? The Debt-Free Blueprint gives you a clear step-by-step system:
+- List every debt and see what it really costs you
+- Budget simply and find your monthly debt money
+- Avalanche vs Snowball explained, with a built-in planner that shows your debt-free date and total interest
+- Ways to cut interest, earn extra, and handle recovery calls, missed EMIs and loan-app harassment
+- 30-day action checklist + progress tracker
+Made for India (Rs, EMI, credit cards, RBI complaint routes). Works on mobile, offline.
+Educational guide, not financial advice. No guaranteed results.
+
+KEEP THE CLAIMS HONEST
+Do not promise "become debt-free in X months" or income/guaranteed outcomes. Say it helps people plan. Keep the disclaimer in the book.
+Edit before selling: add your name/brand on the cover and footer, and re-check helpline numbers (1930, 14416) and websites still match official ones.

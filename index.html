@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debt-Free Blueprint</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1c2733;--mut:#64707d;--navy:#16324f;--teal:#0e7c7b;--gold:#e0a526;--red:#b3392f;--green:#1f7a43;--line:#e3ddd0;--soft:#efeadf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4,nav,button,label,input,select,table,.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cover{background:linear-gradient(160deg,#16324f,#0e5a63);color:#fff;text-align:center;padding:56px 20px 48px}
+.cover small{letter-spacing:.2em;text-transform:uppercase;opacity:.8;font-family:system-ui}
+.cover h1{font-size:2.6rem;line-height:1.15;margin:14px auto 10px;max-width:700px}
+.cover p{max-width:560px;margin:0 auto 22px;opacity:.92}
+.cover .go{background:var(--gold);color:#1c2733;border:0;padding:13px 26px;border-radius:10px;font-weight:800;font-size:1rem;cursor:pointer}
+nav.tabs{position:sticky;top:0;z-index:9;background:var(--navy);display:flex;gap:2px;overflow-x:auto;padding:0 8px;-webkit-overflow-scrolling:touch}
+nav.tabs button{flex:none;background:none;border:0;color:#cfdae6;padding:13px 12px;font-size:.88rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button.on{color:#fff;border-color:var(--gold)}
+main{max-width:800px;margin:0 auto;padding:24px 18px 70px}
+.ch{display:none}.ch.on{display:block}
+.ch>h2{font-size:2rem;line-height:1.2;color:var(--navy);margin:.2em 0 .1em}
+.kick{font:700 .78rem system-ui;letter-spacing:.15em;text-transform:uppercase;color:var(--teal)}
+h3{color:var(--navy);margin:1.6em 0 .3em;font-size:1.2rem}
+.box{border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.97rem}
+.tip{background:#e6f4f1;border-left:5px solid var(--teal)}.warn{background:#fdecea;border-left:5px solid var(--red)}.gold{background:#fff6dc;border-left:5px solid var(--gold)}
+.box b.t{display:block;font-family:system-ui;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.script{background:#fff;border:1px dashed var(--teal);border-radius:10px;padding:12px 16px;font-style:italic;margin:10px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0}
+.panel h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+td.n,th.n{text-align:right}.scroll{overflow-x:auto}
+input,select{font:inherit;font-size:.95rem;padding:9px 10px;border:1px solid #cfc8b8;border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+label{display:block;font-weight:600;font-size:.85rem;margin:10px 0 3px;color:var(--navy)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn.alt{background:var(--soft);color:var(--ink)}.btn.sm{padding:6px 11px;font-size:.85rem}.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:110px}.row .fix{flex:0 0 auto;min-width:0}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font:800 1.45rem system-ui;color:var(--navy)}.stat span{font:.78rem system-ui;color:var(--mut)}
+.stat.good b{color:var(--green)}.stat.bad b{color:var(--red)}
+.bar{height:16px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));width:0;transition:width .5s}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-family:system-ui;font-size:.95rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}.check.done span{text-decoration:line-through;color:var(--mut)}
+.week{font:800 .85rem system-ui;color:#fff;background:var(--navy);display:inline-block;padding:3px 12px;border-radius:99px;margin:18px 0 4px}
+.nav2{display:flex;justify-content:space-between;margin-top:36px;gap:10px}
+.small{font-size:.85rem;color:var(--mut)}
+ul.tick{list-style:none;padding:0}ul.tick li{padding-left:26px;position:relative;margin:6px 0}ul.tick li:before{content:"✔";position:absolute;left:0;color:var(--teal);font-weight:700}
+ul.x li:before{content:"✖";color:var(--red)}
+.ex td:first-child{font-weight:600}
+.msg{padding:10px 14px;border-radius:9px;margin:10px 0;font:600 .9rem system-ui}.msg.err{background:#fdecea;color:#7b2018}.msg.ok{background:#e1f3e8;color:#14532d}
+footer{text-align:center;color:var(--mut);font:.82rem system-ui;padding:0 18px 40px;max-width:700px;margin:0 auto}
+@media(max-width:600px){.cover h1{font-size:2rem}.ch>h2{font-size:1.6rem}body{font-size:16px}}
+@media print{
+ body{background:#fff;font-size:11.5pt}.cover{padding:60px 20px;-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-after:always}
+ nav.tabs,.go,.nav2,.noprint,.btn,button{display:none!important}
+ .ch{display:block!important;page-break-before:always}main{padding:0}
+ .panel,.box,.stat,.week{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+ .interactive{display:none!important}.printonly{display:block!important}
+}
+.printonly{display:none}
+</style></head><body>
+
+<header class="cover">
+<small>Blueprint Ebook · India Edition</small>
+<h1>The Debt-Free Blueprint</h1>
+<p>A step-by-step system to list every loan, choose the right repayment order, cut your interest and become debt-free — with a built-in planner that works out your exact payoff date.</p>
+<button class="go" id="start">Start reading →</button>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main">
+
+<!-- 1 -->
+<section class="ch" data-t="Start Here">
+<div class="kick">Chapter 1</div><h2>Start Here: How This Blueprint Works</h2>
+<p>Debt feels heavy mostly because it is blurry. You do not know exactly how much you owe, what it costs you each month, or when it will end. This blueprint removes the blur. In about 30 days you will have a written plan with a date on it.</p>
+<h3>The 6-step system</h3>
+<ol class="ui"><li><b>List</b> every debt with balance, interest rate and minimum EMI (Chapter 2).</li><li><b>Stop the bleeding</b> — no new debt, no missed payments (Chapter 3).</li><li><b>Find your money</b> using a simple budget (Chapter 4).</li><li><b>Choose</b> Avalanche or Snowball (Chapter 5).</li><li><b>Run the planner</b> to get your debt-free date (Chapter 6).</li><li><b>Lower the cost</b>, earn extra, and track progress (Chapters 7–12).</li></ol>
+<div class="box tip"><b class="t">How to use the tools</b>Everything you type is saved only on <i>your own device</i>. Nothing is uploaded anywhere. If you clear your browser data, it is erased — so tap <b>Print / Save PDF</b> in the planner to keep a copy.</div>
+<div class="box warn"><b class="t">Important</b>This ebook is for education. It is not personalised financial, legal or tax advice, and no result is guaranteed. Your lender's statement is always the final word on what you owe. For complicated situations (legal notices, many defaults), speak to a qualified financial counsellor or lawyer.</div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-t="1 · List Debts">
+<div class="kick">Chapter 2</div><h2>Know Your Numbers</h2>
+<p>You cannot beat an enemy you have not counted. Gather the latest statement or app screen for every loan and card. For each one you need four numbers.</p>
+<table class="ex"><tr><th>Number</th><th>Where to find it</th></tr>
+<tr><td>Outstanding balance</td><td>Loan app / statement ("principal outstanding", "total amount due")</td></tr>
+<tr><td>Interest rate (yearly %)</td><td>Sanction letter or statement. Credit cards usually show a <i>monthly</i> rate — multiply by 12.</td></tr>
+<tr><td>Minimum payment / EMI</td><td>Statement ("minimum amount due") or EMI schedule</td></tr>
+<tr><td>Due date</td><td>Statement. Set a phone reminder 2 days before.</td></tr></table>
+<div class="box gold"><b class="t">Credit cards are usually the most expensive</b>Card interest is commonly far above personal-loan rates (often well over 30% a year — check your own statement). That is why cards usually go first in your plan.</div>
+<h3>Don't forget the hidden ones</h3>
+<ul class="tick"><li>"No-cost EMI" purchases and card EMIs</li><li>Buy-now-pay-later and instant loan apps</li><li>Gold loans and loans from chit funds</li><li>Money borrowed from family or friends (list it, even at 0%)</li><li>Education and vehicle loans</li></ul>
+<h3>Your debt list</h3>
+<p class="small">Add every debt below. This same list feeds the planner in Chapter 6.</p>
+<div class="panel interactive"><div id="debtRows"></div>
+<p><button class="btn alt sm" id="addDebt">+ Add a debt</button> <button class="btn alt sm" id="sample">Load an example</button></p>
+<div class="big"><div class="stat"><b id="tDebt">₹0</b><span>Total you owe</span></div><div class="stat"><b id="tMin">₹0</b><span>Total minimums / month</span></div><div class="stat bad"><b id="tInt">₹0</b><span>Interest charged this month</span></div></div>
+<p class="small">"Interest charged this month" is roughly what you pay the lender <i>just for waiting</i>. It is the number we will shrink.</p></div>
+<div class="printonly panel"><h3>Debt list worksheet</h3><table><tr><th>Debt</th><th>Balance ₹</th><th>Rate %</th><th>Min ₹</th><th>Due date</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table></div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-t="2 · Stop the Bleeding">
+<div class="kick">Chapter 3</div><h2>Stop the Bleeding First</h2>
+<p>Before you pay extra, stop making the hole deeper. These five rules are non-negotiable for the next 12 months.</p>
+<ol><li><b>Pay every minimum on time.</b> A missed EMI brings late fees, penalty interest and a lower credit score. Use auto-debit for EMIs.</li><li><b>No new debt.</b> Freeze new cards and instant-loan apps. Delete the apps from your phone if needed.</li><li><b>Pay card bills in full going forward.</b> If you can only pay the minimum, the card interest starts on <i>new</i> purchases too. Use the card only for what you can pay in full — or stop using it.</li><li><b>Never borrow to pay a loan</b> unless it is a planned, cheaper consolidation (Chapter 7).</li><li><b>Open your credit reports.</b> In India you can get a free full credit report once a year from each credit bureau. Check for loans you don't recognise.</li></ol>
+<h3>The "Priority Debts" test</h3>
+<p>If money is very tight, some bills must be paid before others because the consequences are worse: <b>home/rent, food, electricity, school fees, secured loans (home, vehicle, gold)</b>. Unsecured card and personal loans matter too, but your roof and food come first.</p>
+<div class="box warn"><b class="t">Trap to avoid</b>Never take a new loan from an unknown app or an agent who asks for money upfront to "approve" your loan. Use only banks, NBFCs and apps that clearly name an RBI-regulated lender.</div>
+<h3>Quick-win: pay the 24-hour list</h3>
+<ul class="tick"><li>Turn on auto-debit or phone reminders for every due date.</li><li>Cancel subscriptions you haven't used in 30 days.</li><li>Write down your total debt. Say it out loud. Facing the number is half the battle.</li></ul>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-t="3 · Budget">
+<div class="kick">Chapter 4</div><h2>Find Your Debt-Payment Money</h2>
+<p>Your plan runs on one number: <b>how much can you pay toward debt every month, in total</b>. Not "whatever is left", but a number you decide in advance and pay on salary day.</p>
+<h3>The simple formula</h3>
+<p class="ui"><b>Income − Essentials − Reasonable lifestyle = Money for debt</b></p>
+<p>Fill in the budget below with a typical month. Be honest — guess high on food and transport; they are usually underestimated.</p>
+<div class="panel interactive"><label>Monthly take-home income (₹)</label><input type="number" id="inc" min="0" inputmode="numeric">
+<label>Other regular income (₹) <span class="small">side income, rent, etc.</span></label><input type="number" id="inc2" min="0" inputmode="numeric">
+<h3>Monthly expenses (excluding loan EMIs)</h3><div id="exp"></div>
+<div class="big"><div class="stat"><b id="bInc">₹0</b><span>Total income</span></div><div class="stat"><b id="bExp">₹0</b><span>Expenses</span></div><div class="stat good"><b id="bLeft">₹0</b><span>Left for ALL debt payments</span></div></div>
+<p id="bMsg" class="small"></p><p><button class="btn" id="useBudget">Use this in my planner →</button></p></div>
+<div class="printonly panel"><h3>Budget worksheet</h3><p>Income: ________ Rent ______ Food ______ Transport ______ Bills ______ Phone/Net ______ Health ______ Education ______ Other ______ <br><br>Left for debt = ________</p></div>
+<div class="box tip"><b class="t">Where the money usually hides</b>Food delivery, unused subscriptions, impulse online shopping, frequent cab rides, high-cost phone plans, and "small" daily spends. Cutting 10–15% in a few categories often releases ₹2,000–₹5,000 a month. That small amount, used smartly, can cut years off your debt.</div>
+<h3>The 3-bucket salary-day habit</h3>
+<ul class="tick"><li><b>Day 1:</b> Pay debt first (auto-transfer). Not at the month's end.</li><li><b>Day 1:</b> Move essentials money to a separate account or wallet.</li><li><b>Rest:</b> That is your guilt-free spending. When it is finished, it is finished.</li></ul>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-t="4 · Strategy">
+<div class="kick">Chapter 5</div><h2>Avalanche or Snowball?</h2>
+<p>Once your minimums are paid, every extra rupee goes to <b>one</b> debt at a time. When that debt is cleared, its whole payment "rolls" into the next one. Bigger and bigger payments knock out debts faster — this rolling effect is the engine of the whole plan. The only decision is the order.</p>
+<table><tr><th></th><th>Avalanche</th><th>Snowball</th></tr>
+<tr><td><b>Order</b></td><td>Highest interest rate first</td><td>Smallest balance first</td></tr>
+<tr><td><b>Strength</b></td><td>Pays the least total interest</td><td>Quick wins keep you motivated</td></tr>
+<tr><td><b>Weakness</b></td><td>First win can take a long time</td><td>Usually costs a little more interest</td></tr>
+<tr><td><b>Best for</b></td><td>People driven by numbers</td><td>People who need momentum</td></tr></table>
+<h3>A worked example</h3>
+<p>You owe ₹30,000 on a card at 42%, ₹80,000 on a personal loan at 16%, and ₹10,000 to a friend at 0%. Avalanche attacks the card first because it charges the most interest. Snowball would clear the friend first because it is the smallest. Run both in the planner: the difference in interest and months is shown side by side.</p>
+<div class="box gold"><b class="t">Our recommendation</b>Use Avalanche unless you have repeatedly given up on plans before. In that case, use Snowball — a plan you finish beats a perfect plan you abandon. A common hybrid: clear any tiny debt (under ₹5,000) first for a quick win, then switch to Avalanche.</div>
+<div class="box tip"><b class="t">Special case</b>If a debt has a penalty for prepayment, or is from family and carries no interest, compare in the planner before deciding. Never ignore your emotional burden — sometimes clearing a debt to a relative first is worth a little extra interest.</div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-t="5 · PLANNER">
+<div class="kick">Chapter 6</div><h2>Your Repayment Planner</h2>
+<p>This is the heart of the ebook. It uses the debts from Chapter 2 and tells you your payoff order, debt-free date and total interest — and compares both strategies against paying only the minimums.</p>
+<div class="panel interactive"><div class="row"><div><label>Total monthly amount for ALL debts (₹)</label><input type="number" id="budget" min="0" inputmode="numeric" placeholder="e.g. 15000"></div>
+<div><label>Strategy</label><select id="strat"><option value="avalanche">Avalanche (highest rate first)</option><option value="snowball">Snowball (smallest balance first)</option></select></div>
+<div class="fix"><button class="btn" id="calc">Calculate</button></div></div>
+<div id="calcMsg"></div></div>
+<div id="results" class="interactive"></div>
+<div class="box warn"><b class="t">How accurate is this?</b>It assumes interest is charged monthly on the outstanding balance and that you pay on time. Real lenders differ slightly (daily interest, fees, rounding). Use the result as a strong guide, and update your balances every 3 months to keep it accurate.</div>
+<div class="printonly panel"><h3>Planner (PDF edition)</h3><p>The automatic planner is in the interactive web edition that came with your purchase. In this PDF, use the worksheet method: (1) list debts, (2) pay all minimums, (3) send every extra rupee to the first debt in your chosen order, (4) when it is cleared, add its payment to the next debt. Example: debts of ₹30,000 at 42%, ₹80,000 at 16% and ₹10,000 at 0%, with ₹9,000 a month using Avalanche, are cleared in about 15 months with about ₹14,500 interest, versus about 35 months and ₹40,000 interest on minimums only.</p></div>
+<div class="panel interactive"><button class="btn alt" id="printPlan">🖨 Print / Save my plan as PDF</button></div>
+</section>
+
+<!-- 7 -->
+<section class="ch" data-t="6 · Cut Interest">
+<div class="kick">Chapter 7</div><h2>Make Every Rupee Work Harder</h2>
+<p>Besides paying faster, you can pay <i>less per rupee owed</i>. These are the legal, practical levers available to many borrowers in India.</p>
+<h3>1. Ask your lender for a lower rate</h3>
+<p>If you have a good payment record, ask. Banks sometimes reduce rates or waive charges to keep a good customer.</p>
+<div class="script">"I have paid all my EMIs on time for [x] months. I've received offers from other lenders at a lower rate. Can you reduce my interest rate or waive the processing fee so I can stay with you?"</div>
+<h3>2. Balance transfer or consolidation</h3>
+<p>Moving a high-rate card or loan to a lower-rate personal loan or a 0%-offer card can save a lot. <b>Do the sums first:</b></p>
+<ul class="tick"><li>Add processing fee (+GST), foreclosure charges and any transfer fee.</li><li>Compare the <i>total cost</i> over the same period — not just the rate.</li><li>Don't run the old card up again afterwards. That is how people end up with double the debt.</li></ul>
+<h3>3. Use windfalls</h3>
+<p>Bonus, tax refund, festival gifts, old gold you will never wear, an unused phone or laptop sold — a one-time lump sum on your top-priority debt can save more than months of small payments. Ask first if your loan has a prepayment charge (many floating-rate loans for individuals don't, but check).</p>
+<h3>4. Pay slightly extra, early in the month</h3>
+<p>Interest is calculated on the balance. The earlier your payment reaches the lender, the less interest accrues.</p>
+<h3>5. Round up your EMI</h3>
+<p>Round a ₹4,730 EMI to ₹5,000. The extra ₹270 hardly hurts, but over the years it shortens the loan and cuts interest.</p>
+<div class="box warn"><b class="t">Be careful with</b>"Debt settlement" companies that promise to cut your debt by half. Settling usually damages your credit report for years, may attract legal notices, and some charge large upfront fees. It is a last resort, not a plan.</div>
+</section>
+
+<!-- 8 -->
+<section class="ch" data-t="7 · Earn & Save">
+<div class="kick">Chapter 8</div><h2>Earn More, Spend Less</h2>
+<p>You can attack debt from both sides. Even ₹3,000 extra a month sent to your priority debt can shorten your plan by many months — test it in the planner to see.</p>
+<h3>Quick savings — 20 ideas</h3>
+<table class="ex"><tr><td>Cancel unused OTT / app subscriptions</td><td>Cook at home 5 days a week</td></tr>
+<tr><td>Delete food-delivery apps for 30 days</td><td>Switch to a cheaper mobile plan</td></tr>
+<tr><td>Use public transport or share rides</td><td>Buy second-hand for big items</td></tr>
+<tr><td>Wait 48 hours before any non-essential buy</td><td>Compare electricity usage; fix leaks</td></tr>
+<tr><td>Cancel unused gym memberships</td><td>Review insurance for duplicate cover</td></tr>
+<tr><td>Carry a water bottle and snacks</td><td>Use library / free learning resources</td></tr>
+<tr><td>Cut cards you don't use (annual fees)</td><td>Bulk-buy staples at wholesale</td></tr>
+<tr><td>Unsubscribe from sale notifications</td><td>Plan festival gifts with a fixed budget</td></tr>
+<tr><td>Repair before replacing</td><td>Swap or borrow rather than buy</td></tr>
+<tr><td>Review your phone / internet bundles</td><td>Set a weekly cash limit for fun</td></tr></table>
+<h3>Earn extra — realistic options</h3>
+<ul class="tick"><li><b>Skill-based:</b> tutoring, typing, data entry, design, writing, translation, social-media help for local shops.</li><li><b>Sell things:</b> unused gadgets, books, clothes, furniture on local resale platforms.</li><li><b>Home-based:</b> tiffin service, tailoring, baking, crafts, selling ebooks like this one.</li><li><b>Ask for it:</b> raise, overtime, a performance bonus, or a better-paying job after upskilling.</li></ul>
+<div class="box warn"><b class="t">Scam alert</b>Anyone who asks you to <i>pay money first</i> to get a job, a "work from home" kit, or a high-return "investment" is likely a fraud. Genuine employers never ask for registration fees.</div>
+<div class="box tip"><b class="t">The 100% rule</b>Every rupee of extra income goes to debt until your emergency mini-fund (next chapter) is done. After that, split it: most to debt, a little to enjoy so you stay motivated.</div>
+</section>
+
+<!-- 9 -->
+<section class="ch" data-t="8 · Safety Net">
+<div class="kick">Chapter 9</div><h2>The Mini Emergency Fund</h2>
+<p>Why do people fall back into debt? Because an unexpected expense arrives — a medical bill, a repair, a job gap — and the card comes out again. A small cash cushion protects your plan.</p>
+<h3>Phase 1 — Starter cushion</h3>
+<p>Save a small amount first (many people aim for around ₹10,000–₹25,000, or about one month of essentials if that is realistic). Keep it in a separate savings account. Use it <i>only</i> for real emergencies.</p>
+<h3>Phase 2 — Pay debt aggressively</h3>
+<p>Run your plan at full speed. Don't touch the cushion for sales, trips or "deals".</p>
+<h3>Phase 3 — Build to 3–6 months</h3>
+<p>Once high-interest debt is gone, grow the cushion towards 3–6 months of essential expenses before you invest more.</p>
+<div class="box gold"><b class="t">Is it an emergency?</b>Ask three questions: Is it unexpected? Is it necessary? Is it urgent? If any answer is "no", it is not an emergency — it is a want. Wait for next month's budget.</div>
+<h3>Insurance matters</h3>
+<p>One uninsured hospital stay can wipe out years of progress. Check that you have basic health insurance (and term insurance if others depend on your income). Review it at least once a year.</p>
+</section>
+
+<!-- 10 -->
+<section class="ch" data-t="9 · Tough Situations">
+<div class="kick">Chapter 10</div><h2>When Things Get Difficult</h2>
+<h3>I cannot pay even the minimums</h3>
+<ul class="tick"><li>Talk to your lender <b>before</b> you miss a payment. Ask about restructuring, a longer tenure or a short payment holiday.</li><li>Write the request by email and keep a copy.</li><li>Prioritise housing, food, utilities and secured loans (Chapter 3).</li></ul>
+<div class="script">"I've had a drop in income because of [reason]. I want to keep paying. Can we restructure my EMI or extend the tenure so that I can pay what I can afford regularly?"</div>
+<h3>Recovery agents or loan apps are harassing me</h3>
+<p>Lenders may follow up on dues, but threats, abuse, calls to your contacts, or sharing your photos are not acceptable.</p>
+<ul class="tick"><li>Keep screenshots and call recordings.</li><li>Report to the lender's grievance officer in writing.</li><li>If unresolved, you can use the RBI complaint portal (RBI Integrated Ombudsman, <b>cms.rbi.org.in</b>) for regulated lenders.</li><li>Blackmail or illegal apps: report on <b>cybercrime.gov.in</b> or call the national cybercrime helpline <b>1930</b>, and approach your local police.</li></ul>
+<div class="box warn"><b class="t">Your safety comes first</b>If debt stress makes you feel hopeless or unsafe, please talk to someone today — a trusted person, a doctor or a counsellor. Money problems can be solved; you matter far more than any loan. In India you can call Tele-MANAS at <b>14416</b> (free, 24×7 mental health support).</div>
+<h3>I got a legal notice</h3>
+<p>Don't ignore it. Read it fully, note the dates, and consult a lawyer or your local legal-services authority (free legal aid is available to eligible people). Responding early almost always gives you more options.</p>
+<h3>I borrowed from family or friends</h3>
+<p>Put it in writing: the amount, how much you'll pay monthly, and the date. A short message is enough. Clear communication protects the relationship much more than silence.</p>
+<h3>Co-signed or guarantor loans</h3>
+<p>If you are a guarantor, you are responsible if the borrower stops paying. Ask for statements regularly and know the status.</p>
+</section>
+
+<!-- 11 -->
+<section class="ch" data-t="10 · 30-Day Plan">
+<div class="kick">Chapter 11</div><h2>Your 30-Day Action Plan</h2>
+<p>Tick each task as you finish. Your progress is saved on this device.</p>
+<div class="bar"><i id="pbar"></i></div><p class="small" id="ptxt"></p>
+<div id="checks" class="interactive"></div>
+<div class="printonly"><p>Print this page, tick the boxes by hand: see tasks above in the digital version.</p></div>
+</section>
+
+<!-- 12 -->
+<section class="ch" data-t="11 · Progress">
+<div class="kick">Chapter 12</div><h2>Track Your Journey</h2>
+<p>Every few weeks, record your total outstanding debt. Watching the number fall is the most powerful motivation there is.</p>
+<div class="panel interactive"><div class="row"><div><label>Date</label><input type="date" id="tdate"></div><div><label>Total debt today (₹)</label><input type="number" id="tval" inputmode="numeric"></div><div class="fix"><button class="btn" id="tadd">Save</button></div></div>
+<div id="tmsg"></div><div class="bar"><i id="tbar"></i></div><p class="small" id="tpct"></p>
+<div class="scroll"><table id="ttable"></table></div><p><button class="btn alt sm red" id="tclear">Clear history</button></p></div>
+<h3>Celebrate the milestones</h3>
+<p>Each time a debt is closed, collect the "No Dues Certificate" / loan-closure letter and keep it safely. Check that your credit report shows the account as closed. And celebrate in a small, <i>cheap</i> way — a home-cooked favourite meal, a walk, a call to someone who supported you.</p>
+<h3>After you are debt-free</h3>
+<ol><li>Keep the same monthly amount and send it to savings and your emergency fund.</li><li>Then to long-term goals: retirement, insurance, a home, your children's education.</li><li>Use a credit card only if you pay it in full each month, and set it to auto-pay the full amount.</li></ol>
+<div class="box gold"><b class="t">Final word</b>You do not need to be perfect. You need to be consistent. Every payment you make is a vote for the future you want. You have the blueprint — now start with the first step today.</div>
+</section>
+
+<!-- 13 -->
+<section class="ch" data-t="Glossary">
+<div class="kick">Appendix</div><h2>Glossary &amp; Disclaimer</h2>
+<table class="ex"><tr><td>Principal</td><td>The original amount borrowed that you still owe.</td></tr><tr><td>Interest rate (APR)</td><td>The yearly cost of borrowing, as a percentage.</td></tr><tr><td>EMI</td><td>Equated Monthly Instalment: a fixed monthly loan payment.</td></tr><tr><td>Minimum due</td><td>The smallest amount you must pay on a credit card to avoid a late fee.</td></tr><tr><td>Foreclosure / prepayment</td><td>Paying a loan off earlier than planned.</td></tr><tr><td>Credit score</td><td>A 3-digit number summarising your repayment history (in India, commonly 300–900).</td></tr><tr><td>Secured loan</td><td>A loan backed by an asset (home, vehicle, gold).</td></tr><tr><td>Unsecured loan</td><td>A loan with no collateral, such as a credit card or personal loan.</td></tr><tr><td>Consolidation</td><td>Combining several debts into a single new loan.</td></tr><tr><td>Avalanche</td><td>Paying off the highest-interest debt first.</td></tr><tr><td>Snowball</td><td>Paying off the smallest balance first.</td></tr></table>
+<div class="box warn"><b class="t">Disclaimer</b>This ebook is for general education only and is not financial, legal, tax or investment advice. Loan terms, charges and rules differ by lender and change over time. Results from the planner are estimates. Verify details with your lender, and consult a qualified professional for your situation. The author is not responsible for decisions made using this material. Reselling or sharing this ebook without permission is not allowed.</div>
+</section>
+
+</main>
+<footer>© The Debt-Free Blueprint · India Edition · For personal use by the purchaser only</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='dfb1';let S={debts:[],inc:'',inc2:'',exp:{},budget:'',strat:'avalanche',checks:{},track:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const num=v=>{v=parseFloat(v);return isFinite(v)&&v>0?v:0};
+const inr=n=>{n=Math.round(n);let s=String(Math.abs(n)),l=s.slice(-3),h=s.slice(0,-3);if(h)h=h.replace(/\B(?=(\d{2})+(?!\d))/g,',')+',';return(n<0?'-':'')+'₹'+h+l};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---- chapters / tabs
+const chs=$$('.ch');const tabs=$('#tabs');
+chs.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.dataset.t;b.onclick=()=>show(i);tabs.appendChild(b);
+ const n=document.createElement('div');n.className='nav2';
+ n.innerHTML=(i?'<button class="btn alt">← Back</button>':'<span></span>')+(i<chs.length-1?'<button class="btn">Next →</button>':'');
+ const bt=n.querySelectorAll('button');if(i&&bt[0])bt[0].onclick=()=>show(i-1);if(i<chs.length-1)bt[bt.length-1].onclick=()=>show(i+1);c.appendChild(n)});
+function show(i){chs.forEach((c,j)=>c.classList.toggle('on',i===j));$$('#tabs button').forEach((b,j)=>b.classList.toggle('on',i===j));
+ $$('#tabs button')[i].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'});try{sessionStorage.setItem('dfbch',i)}catch(e){}}
+$('#start').onclick=()=>{show(0)};
+let startCh=0;try{startCh=+sessionStorage.getItem('dfbch')||0}catch(e){};show(startCh);window.scrollTo(0,0);
+
+// ---- debts
+function drawDebts(){const box=$('#debtRows');box.innerHTML='';
+ S.debts.forEach((d,i)=>{const r=document.createElement('div');r.className='row';
+  r.innerHTML=`<div><label>Name</label><input data-k="name" value="${esc(d.name)}" placeholder="e.g. HDFC card"></div><div><label>Balance ₹</label><input data-k="balance" type="number" inputmode="numeric" value="${d.balance||''}"></div><div><label>Interest % / year</label><input data-k="rate" type="number" step="0.1" inputmode="decimal" value="${d.rate===0?0:(d.rate||'')}"></div><div><label>Min / EMI ₹</label><input data-k="min" type="number" inputmode="numeric" value="${d.min||''}"></div><div class="fix"><button class="btn sm red" aria-label="Remove">✕</button></div>`;
+  r.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{S.debts[i][inp.dataset.k]=inp.dataset.k==='name'?inp.value:inp.value;save();sumDebts()});
+  r.querySelector('button').onclick=()=>{S.debts.splice(i,1);save();drawDebts()};box.appendChild(r)});
+ sumDebts()}
+function cleanDebts(){return S.debts.map(d=>({name:(d.name||'Debt').trim()||'Debt',balance:num(d.balance),rate:num(d.rate),min:num(d.min)})).filter(d=>d.balance>0)}
+function sumDebts(){const ds=cleanDebts();$('#tDebt').textContent=inr(ds.reduce((a,d)=>a+d.balance,0));$('#tMin').textContent=inr(ds.reduce((a,d)=>a+d.min,0));$('#tInt').textContent=inr(ds.reduce((a,d)=>a+d.balance*d.rate/1200,0))}
+$('#addDebt').onclick=()=>{S.debts.push({name:'',balance:'',rate:'',min:''});save();drawDebts()};
+$('#sample').onclick=()=>{S.debts=[{name:'Credit card',balance:30000,rate:42,min:1500},{name:'Personal loan',balance:80000,rate:16,min:3200},{name:'Loan from friend',balance:10000,rate:0,min:500}];S.budget=9000;$('#budget').value=9000;save();drawDebts()};
+if(!S.debts.length)S.debts=[{name:'',balance:'',rate:'',min:''}];drawDebts();
+
+// ---- budget
+const CATS=['Rent / housing','Food & groceries','Transport / fuel','Electricity, water, gas','Phone & internet','Health & medicine','Education / school fees','Family support','Eating out, shopping, fun','Other'];
+CATS.forEach(c=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<div><label>${c}</label><input type="number" inputmode="numeric" data-c="${c}" value="${S.exp[c]||''}"></div>`;$('#exp').appendChild(d)});
+$('#inc').value=S.inc;$('#inc2').value=S.inc2;
+function bud(){S.inc=$('#inc').value;S.inc2=$('#inc2').value;$$('#exp input').forEach(i=>S.exp[i.dataset.c]=i.value);save();
+ const inc=num(S.inc)+num(S.inc2),ex=Object.values(S.exp).reduce((a,v)=>a+num(v),0),left=inc-ex;
+ $('#bInc').textContent=inr(inc);$('#bExp').textContent=inr(ex);$('#bLeft').textContent=inr(left);
+ $('#bMsg').textContent=!inc?'':left<=0?'Your expenses are higher than your income. Look for cuts in Chapter 8 first, and talk to lenders early (Chapter 10).':ex/inc>.8?'Debt money is small. Even a few small cuts will make a big difference.':'Good. This is your monthly debt-payment amount.'}
+$$('#inc,#inc2,#exp input').forEach(i=>i.oninput=bud);bud();
+$('#useBudget').onclick=()=>{const l=Math.max(0,Math.round(num(S.inc)+num(S.inc2)-Object.values(S.exp).reduce((a,v)=>a+num(v),0)));if(!l){$('#bMsg').textContent='Fill in income and expenses first.';return}S.budget=l;$('#budget').value=l;save();show(5)};
+
+// ---- simulation
+function sim(debts,budget,strat,roll){
+ const ds=debts.map(d=>({...d,bal:d.balance,done:0}));let m=0,tot=0;const paidOrder=[];
+ while(ds.some(d=>d.bal>0.005)&&m<600){m++;
+  ds.forEach(d=>{if(d.bal>0){const i=d.bal*d.rate/1200;d.bal+=i;tot+=i}});
+  let av=roll?budget:ds.filter(d=>d.bal>0).reduce((a,d)=>a+d.min,0);
+  ds.forEach(d=>{if(d.bal>0){const p=Math.min(d.min,d.bal);d.bal-=p;av-=p}});
+  if(roll){const live=ds.filter(d=>d.bal>0.005).sort((a,b)=>strat==='snowball'?a.bal-b.bal:(b.rate-a.rate)||(a.bal-b.bal));
+   for(const d of live){if(av<=0.005)break;const p=Math.min(av,d.bal);d.bal-=p;av-=p}}
+  ds.forEach(d=>{if(d.bal<=0.005&&!d.done){d.done=m;d.bal=0;paidOrder.push({name:d.name,month:m})}})}
+ const left=ds.reduce((a,d)=>a+Math.max(0,d.bal),0);
+ return{months:m,interest:tot,order:paidOrder,never:left>0.5,left}}
+const addM=n=>{const d=new Date();d.setMonth(d.getMonth()+n);return d.toLocaleDateString('en-IN',{month:'long',year:'numeric'})};
+const yrs=m=>{const y=Math.floor(m/12),r=m%12;return(y?y+' yr ':'')+(r?r+' mo':'')||'0 mo'};
+
+function calc(){const ds=cleanDebts(),msg=$('#calcMsg');msg.innerHTML='';$('#results').innerHTML='';
+ if(!ds.length){msg.innerHTML='<div class="msg err">Add at least one debt in Chapter 2 first.</div>';return}
+ const sumMin=ds.reduce((a,d)=>a+d.min,0);let b=num($('#budget').value);S.budget=b||'';S.strat=$('#strat').value;save();
+ if(!b){msg.innerHTML='<div class="msg err">Enter how much you can pay each month in total.</div>';return}
+ if(ds.some(d=>!d.min)){msg.innerHTML='<div class="msg err">Every debt needs a minimum / EMI amount (enter at least the interest for that month).</div>';return}
+ if(b<sumMin){msg.innerHTML=`<div class="msg err">Your total (${inr(b)}) is less than your minimum payments (${inr(sumMin)}). The plan needs at least ${inr(sumMin)}. Use Chapter 8 to find more money, or Chapter 10 to talk to your lenders.</div>`;return}
+ const st=S.strat,A=sim(ds,b,'avalanche',true),Sn=sim(ds,b,'snowball',true),Min=sim(ds,sumMin,'avalanche',false),Cur=st==='snowball'?Sn:A;
+ const stuck=ds.filter(d=>d.min<=d.balance*d.rate/1200);
+ let h='';
+ if(stuck.length)h+=`<div class="msg err">Warning: the minimum for ${stuck.map(d=>esc(d.name)).join(', ')} is not even covering that month's interest, so its balance grows unless extra money is added.</div>`;
+ if(Cur.never)h+=`<div class="msg err">At this amount the debts are not cleared within 50 years. Increase the monthly amount or lower the interest (Chapter 7).</div>`;
+ else{h+=`<div class="panel"><h3>Your plan: ${st==='snowball'?'Snowball':'Avalanche'}</h3><div class="big"><div class="stat good"><b>${addM(Cur.months)}</b><span>Debt-free date</span></div><div class="stat"><b>${yrs(Cur.months)}</b><span>Time to go</span></div><div class="stat bad"><b>${inr(Cur.interest)}</b><span>Total interest you'll pay</span></div></div>
+ <h3>Payoff order</h3><div class="scroll"><table><tr><th>#</th><th>Debt</th><th>Cleared in</th><th>Month</th></tr>${Cur.order.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.name)}</td><td>${yrs(o.month)}</td><td>${addM(o.month)}</td></tr>`).join('')}</table></div></div>`}
+ const base=Min.never?'Not within 50 years':yrs(Min.months);
+ h+=`<div class="panel"><h3>Compare the options</h3><div class="scroll"><table><tr><th>Option</th><th class="n">Time</th><th class="n">Interest</th></tr>
+ <tr><td>Minimums only</td><td class="n">${base}</td><td class="n">${inr(Min.interest)}${Min.never?'+':''}</td></tr>
+ <tr><td>Avalanche</td><td class="n">${A.never?'50+ yrs':yrs(A.months)}</td><td class="n">${inr(A.interest)}</td></tr>
+ <tr><td>Snowball</td><td class="n">${Sn.never?'50+ yrs':yrs(Sn.months)}</td><td class="n">${inr(Sn.interest)}</td></tr></table></div>`;
+ if(!Min.never&&!Cur.never)h+=`<div class="box tip"><b class="t">Your plan vs minimums only</b>You save about <b>${inr(Min.interest-Cur.interest)}</b> in interest and finish <b>${yrs(Min.months-Cur.months)}</b> sooner.</div>`;
+ h+=`</div>`;
+ const ex=[0,500,1000,2000,5000].map(x=>{const r=sim(ds,b+x,st,true);return`<tr><td>+${inr(x)}</td><td class="n">${r.never?'50+ yrs':yrs(r.months)}</td><td class="n">${inr(r.interest)}</td></tr>`}).join('');
+ h+=`<div class="panel"><h3>What if you paid a little more?</h3><div class="scroll"><table><tr><th>Extra per month</th><th class="n">Debt-free in</th><th class="n">Interest</th></tr>${ex}</table></div></div>`;
+ $('#results').innerHTML=h}
+$('#calc').onclick=calc;$('#budget').value=S.budget;$('#strat').value=S.strat;$('#printPlan').onclick=()=>{calc();setTimeout(()=>window.print(),200)};
+
+// ---- checklist
+const PLAN=[['Week 1 — Face the numbers',['List every debt in Chapter 2 (balance, rate, minimum, due date)','Download your free credit reports and check for unknown loans','Set auto-debit or phone reminders for every due date','Delete instant-loan apps and freeze new borrowing','Write your total debt on paper']],
+['Week 2 — Find the money',['Fill in the budget in Chapter 4','List and cancel at least 3 subscriptions or unneeded spends','Decide your monthly debt-payment amount','Open a separate savings account for your starter cushion','Choose Avalanche or Snowball']],
+['Week 3 — Make the plan',['Run the planner and note your debt-free date','Call your lender(s) and ask for a lower rate or fee waiver','Compare any balance-transfer / consolidation offer with total costs','Sell 2–3 unused items and put the money toward debt','Set up salary-day auto-transfer for the debt payment']],
+['Week 4 — Lock it in',['Make your first extra payment to the priority debt','Start your starter emergency cushion','Tell one trusted person about your plan','Print or save your plan and stick it where you can see it','Record your total debt in Chapter 12']]];
+function drawChecks(){let h='',total=0,done=0;PLAN.forEach((w,wi)=>{h+=`<div class="week">${w[0]}</div>`;w[1].forEach((t,ti)=>{const id=wi+'_'+ti,on=!!S.checks[id];total++;done+=on?1:0;h+=`<label class="check ${on?'done':''}"><input type="checkbox" data-id="${id}" ${on?'checked':''}><span>${t}</span></label>`})});
+ $('#checks').innerHTML=h;$('#pbar').style.width=(done/total*100)+'%';$('#ptxt').textContent=`${done} of ${total} tasks done`+(done===total?' — amazing! You finished the 30-day plan 🎉':'');
+ $$('#checks input').forEach(i=>i.onchange=()=>{S.checks[i.dataset.id]=i.checked;save();drawChecks()})}
+drawChecks();
+
+// ---- tracker
+$('#tdate').valueAsDate=new Date();
+function drawTrack(){const t=[...S.track].sort((a,b)=>a.d.localeCompare(b.d)),T=$('#ttable');
+ T.innerHTML='<tr><th>Date</th><th class="n">Total debt</th><th class="n">Change</th></tr>'+t.map((r,i)=>`<tr><td>${esc(r.d)}</td><td class="n">${inr(r.v)}</td><td class="n">${i?inr(r.v-t[i-1].v):'—'}</td></tr>`).join('');
+ if(t.length){const f=t[0].v,l=t[t.length-1].v,p=f>0?Math.max(0,Math.min(100,(f-l)/f*100)):0;$('#tbar').style.width=p+'%';$('#tpct').textContent=`Paid off so far: ${inr(Math.max(0,f-l))} (${p.toFixed(0)}%)`}else{$('#tbar').style.width='0';$('#tpct').textContent='Save your first entry to start tracking.'}}
+$('#tadd').onclick=()=>{const v=parseFloat($('#tval').value),d=$('#tdate').value;if(!(v>=0)||!d){$('#tmsg').innerHTML='<div class="msg err">Enter a date and your total debt.</div>';return}$('#tmsg').innerHTML='';S.track.push({d,v});save();$('#tval').value='';drawTrack()};
+$('#tclear').onclick=function(){if(this.dataset.s){S.track=[];save();drawTrack();this.textContent='Clear history';delete this.dataset.s}else{this.dataset.s=1;this.textContent='Tap again to confirm'}};
+drawTrack();
+</script></body></html>
